@@ -1,0 +1,17 @@
+import PiNColl.Theta.Basic
+import PiNColl.Theta.NormalForm
+import PiNColl.Theta.FiniteFunction
+import PiNColl.Theta.Segment
+import PiNColl.Notation.Term
+import PiNColl.Notation.Arith
+import PiNColl.Notation.ArithOrder
+import PiNColl.Notation.Syntax
+import PiNColl.Notation.Ops
+import PiNColl.Notation.BaseOps
+import PiNColl.Notation.FinOps
+import PiNColl.Notation.Congr
+import PiNColl.Notation.Order
+import PiNColl.Notation.OT
+import PiNColl.Notation.OrderUnfold
+import PiNColl.Notation.Linear
+import PiNColl.Notation.LinearOmega
