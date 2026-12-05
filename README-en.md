@@ -4,7 +4,7 @@
 
 This repository is for a Lean 4 formalization of Toshiyasu Arai's paper "An ordinal analysis of $`\Pi_N`$-Collection" ([arXiv:2311.12459](https://arxiv.org/abs/2311.12459), v4, 2025).
 
-- Status: in progress. The first part of §3 ($`\tilde\theta_b(\xi;\Lambda)`$, finite functions, computing on terms in normal form) is proved. The order $`\lt`$ and $`OT(I_N)`$ are written as executable definitions. That the order satisfies the recursion of Def 3.35 is proved, and both are tested on small terms. Prop 3.36–3.41 and Lemmas 3.42.1, 3.43 are tested on small terms too. That $`\lt`$ is a linear order (Lemma 3.37) is proved on the terms built from 0, Ω, +, φ and ψ_Ω (the Ω-fragment); the general case is not proved yet. See [notes/00-paper-map-en.md](notes/00-paper-map-en.md).
+- Status: in progress. The first part of §3 ($`\tilde\theta_b(\xi;\Lambda)`$, finite functions, computing on terms in normal form) is proved. The order $`\lt`$ and $`OT(I_N)`$ are written as executable definitions. That the order satisfies the recursion of Def 3.35 is proved, and both are tested on small terms. Prop 3.36–3.41 and Lemmas 3.42.1, 3.43 are tested on small terms too. That $`\lt`$ is a linear order (Lemma 3.37) is proved on the terms of $`OT(I_N)`$ built from 0, Ω, I_N, +, φ, ψ_Ω, ψ_{I_N} and S^{†j} (a fragment), on these terms extended by ψ_S with a †-term S as subscript and no finite function, and on these terms with a finite function {(d, ξ)} allowed on ψ_S; the general case is not proved yet. See [notes/00-paper-map-en.md](notes/00-paper-map-en.md).
 - Goal: no `sorry` and no new axioms. The final theorems depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 ## Main theorems of the paper
@@ -67,7 +67,7 @@ Theorem 1.4.
 
 ### Hard parts
 
-- Lemma 3.37 (the order $`\lt`$ on $`OT(I_N)`$ is a computable linear order) has no written proof in the paper. The definition of the order (Definition 3.35) is designed to match the intended interpretation over large cardinals, and transitivity and trichotomy are read off from that interpretation. Under plan item 2, they must be proved on terms from scratch. On the Ω-fragment this is done: three lemmas on transitivity through subterms and transitivity itself are proved together, by induction on a measure built from the lengths of the terms (section 7 of [notes/00-paper-map-en.md](notes/00-paper-map-en.md)).
+- Lemma 3.37 (the order $`\lt`$ on $`OT(I_N)`$ is a computable linear order) has no written proof in the paper. The definition of the order (Definition 3.35) is designed to match the intended interpretation over large cardinals, and transitivity and trichotomy are read off from that interpretation. Under plan item 2, they must be proved on terms from scratch. On the fragment with ψ_Ω, ψ_{I_N} and † this is done: three lemmas on transitivity through subterms and transitivity itself are proved together, by induction on a measure built from the lengths of the terms. On the level of I_N, the order of †-terms is lexicographic in the base and the sequence of †s (section 7 of [notes/00-paper-map-en.md](notes/00-paper-map-en.md)). It is also done on the fragment extended by ψ_S with a †-term S as subscript and no finite function. The atoms on the level of I_N get keys made of a root and a list of steps. That the order is the lexicographic order of keys is proved together with linearity, by induction on length (section 8 of the same file). It is also done on the fragment with a finite function {(d, ξ)} allowed on ψ_S. ψ-terms with a common subscript and a common argument are ordered lexicographically by their finite functions (section 9 of the same file).
 - The definition of $`OT(I_N)`$ (Definition 3.31) defines simultaneously the set of terms, the order, $`K_X(\alpha)`$, $`M_\rho`$ and the Mostowski collapse $`\alpha[\rho/S]`$. In Lean it is written by well-founded recursion on the length of terms.
 - §4–5 take 62 of the paper's 123 pages.
 
@@ -123,7 +123,9 @@ oa-of-pi-n-collection-lean/
 │   │   ├── OrderUnfold.lean < satisfies the recursion of Definition 3.35
 │   │   ├── OT.lean          OT(I_N), p_0(α), M_α, the collapse α[ρ/S] (Definitions 3.24, 3.30, 3.31, 3.33)
 │   │   ├── Linear.lean      first properties of the order of atoms (irreflexive, I_N largest, ψ_κ^f(a) < κ)
-│   │   ├── LinearOmega.lean < is a strict linear order on the Ω-fragment (part of Lemma 3.37)
+│   │   ├── LinearDag.lean   < is a strict linear order on the fragment with ψ_Ω, ψ_{I_N} and † (part of Lemma 3.37)
+│   │   ├── PsiS/            < is a strict linear order on that fragment extended by ψ_S with a †-term S as subscript (part of Lemma 3.37)
+│   │   ├── PsiF/            < is a strict linear order on that fragment with a finite function {(d, ξ)} allowed on ψ_S (part of Lemma 3.37)
 │   │   ├── Hull.lean        (planned) Skolem hulls on terms and H_γ[Θ] (Definitions 3.46–3.50)
 │   │   └── Trail.lean       (planned) the rest of §3.5
 │   ├── WellFounded/         §6–7: well-foundedness
